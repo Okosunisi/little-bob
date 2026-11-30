@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# secrets: never commit connection strings or passwords
+.env
+.env.*
+!.env.example
+
+# logs and OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Bob · tiny links, big reach</title>
+<style>
+:root{--bg:#000;--card:#111114;--text:#f5f5f7;--muted:#9a9aa5;--o1:#ff7a3d;--o2:#ffb07a;--blue:#5b6cff;--border:#23232b;--err:#ff7b72}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--o2);outline-offset:3px}
+.pill{background:#111114;border:1px solid var(--border);border-radius:999px}
+/* nav */
+nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px);gap:12px}
+.logo{padding:12px 20px;font-weight:700;letter-spacing:-.02em}
+.logo b{color:var(--o1)}
+.links{display:flex;gap:clamp(16px,3vw,44px);padding:16px 40px;font-size:.9rem}
+.links a:hover{color:var(--o2)}
+.cta{background:#fff;color:#000;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.9rem}
+/* hero */
+.hero{position:relative;min-height:760px;padding:0 clamp(16px,6vw,96px)}
+.blob{position:absolute;background:#000;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;animation:morph 14s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:min(520px,80vw);height:min(560px,85vw);left:28%;top:-40px;box-shadow:inset 0 0 30px 4px rgba(255,100,40,.9),inset 0 0 80px 10px rgba(255,140,60,.35),inset -40px 0 80px rgba(91,108,255,.55),0 0 80px rgba(255,100,40,.15)}
+.b2{width:min(640px,95vw);height:min(560px,90vw);left:20%;top:420px;animation-delay:-5s;box-shadow:inset 0 30px 40px -10px rgba(255,130,50,.85),inset 0 -50px 70px rgba(91,108,255,.8),0 0 80px rgba(91,108,255,.12)}
+.b3{width:260px;height:300px;right:-90px;top:300px;animation-delay:-9s;box-shadow:inset 0 0 40px rgba(91,108,255,.8),inset 10px 0 30px rgba(255,140,60,.6)}
+@keyframes morph{to{border-radius:45% 55% 40% 60%/60% 45% 55% 40%;transform:translate(14px,-18px) rotate(6deg)}}
+h1{position:relative;z-index:2;font-size:clamp(3.4rem,13vw,10rem);line-height:.95;letter-spacing:-.05em;font-weight:500;padding-top:90px;background:linear-gradient(180deg,#fff 30%,#bdbdc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{display:block}
+h1 .r{text-align:right}
+h1 .m{padding-left:18%}
+.tag{position:relative;z-index:2;max-width:250px;color:#d6d6dc;margin-top:-40px}
+.stat{position:absolute;z-index:2;font-size:clamp(1.6rem,3vw,2.6rem)}
+.stat small{display:block;font-size:.75rem;color:var(--muted)}
+.s1{right:14%;top:120px}.s2{left:clamp(16px,6vw,96px);top:520px}.s3{right:18%;top:560px}
+.shorten{position:relative;z-index:3;max-width:620px;margin:80px auto 0}
+.bar{display:flex;gap:8px;padding:8px 8px 8px 24px;align-items:center}
+.bar input{flex:1;min-width:0;background:transparent;border:0;color:inherit;font:inherit;font-size:.95rem;padding:10px 0}
+.bar input:focus{outline:0}
+.bar:focus-within{border-color:var(--o2)}
+.go{border:0;cursor:pointer;color:#1a0b02;font:inherit;font-weight:700;font-size:.9rem;padding:14px 28px;border-radius:999px;background:linear-gradient(90deg,var(--o1),var(--o2))}
+.go:hover{filter:brightness(1.1)}.go:disabled{opacity:.6;cursor:wait}
+.alias{margin-top:10px;padding:6px 20px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.alias input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:inherit;padding:8px 0}
+.alias input:focus{outline:0}
+.err{color:var(--err);min-height:1.4em;margin:10px 0 0 20px;font-size:.9rem}
+.result{margin-top:10px;padding:18px 22px;background:rgba(17,17,20,.9);border:1px solid var(--o1);border-radius:24px;backdrop-filter:blur(8px)}
+.result[hidden]{display:none}
+.row{display:flex;gap:12px;align-items:center}
+.row a{flex:1;overflow-wrap:anywhere;font-size:1.15rem;font-weight:600;color:var(--o2)}
+.copy{border:1px solid var(--o1);background:transparent;color:var(--text);border-radius:999px;padding:10px 20px;cursor:pointer;font:inherit}
+.copy:hover{background:var(--o1);color:#000}
+.hint{color:var(--muted);font-size:.8rem;margin-top:8px}
+/* cards */
+.section{position:relative;z-index:2;padding:0 clamp(16px,4vw,48px)}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:140px 0 120px}
+.logos div{padding:44px 20px;text-align:center;font-size:1.5rem;font-weight:700;border-radius:24px;background:linear-gradient(145deg,#171826,#0a0a0c)}
+.logos small{display:block;font-size:.75rem;font-weight:400;color:var(--muted);margin-top:4px}
+h2{text-align:center;font-weight:400;font-size:clamp(2rem,5vw,3rem);margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1100px;margin:0 auto 120px}
+.card{min-height:380px;padding:30px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1c1d3a,#111114 60%)}
+.card h3{font-weight:400;font-size:1.5rem;line-height:1.25}
+.card p{color:#c8c8d0;font-size:.9rem}
+.card.mid{background:linear-gradient(200deg,#111114 40%,#3a2418);align-items:flex-start}
+.card.mid .blob{position:static;width:190px;height:170px;margin:0 auto;box-shadow:inset 0 0 20px rgba(255,100,40,.8),inset -20px 0 40px rgba(91,108,255,.7)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 16px 40px}
+@media(max-width:760px){.links{display:none}.stat,.tag{position:static;margin:12px 0}.hero{min-height:0;padding-bottom:20px}.b2{top:360px}h1 .m{padding-left:0}h1 .r{text-align:left}.go{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="pill logo" href="/" aria-label="Little Bob home">little<b>bob</b></a>
+  <div class="pill links"><a href="#how">how it works</a><a href="#benefits">benefits</a><a href="#api">api</a></div>
+  <a class="cta" href="#shorten">get started</a>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <h1><span>shorten</span><span class="r">your</span><span class="m">link</span></h1>
+  <p class="tag">we turn long, messy links into tiny ones that are fast, safe and easy to share.</p>
+  <div class="stat s1">62<small>characters in base62</small></div>
+  <div class="stat s2">0<small>code collisions</small></div>
+  <div class="stat s3">5<small>chars per first link</small></div>
+
+  <div class="shorten" id="shorten">
+    <form id="form" novalidate>
+      <div class="pill bar">
+        <label for="url" class="sr" style="position:absolute;left:-9999px">Long URL</label>
+        <input id="url" type="url" placeholder="paste your long link here" required autocomplete="off">
+        <button id="go" class="go" type="submit">shorten it</button>
+      </div>
+      <div class="pill alias">
+        <label for="alias">littlebob/</label>
+        <input id="alias" type="text" placeholder="custom alias (optional)" autocomplete="off" maxlength="32">
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="row"><a id="short" href="#" target="_blank" rel="noopener"></a><button id="copy" class="copy" type="button">Copy</button></div>
+      <p class="hint">Click stats: <code id="stats"></code></p>
+    </section>
+  </div>
+</header>
+
+<main class="section" id="how">
+  <div class="logos">
+    <div>base62<small>unique IDs, no retries</small></div>
+    <div>302<small>redirects that count</small></div>
+    <div>cached<small>LRU for hot links</small></div>
+    <div>race-safe<small>UNIQUE index decides</small></div>
+  </div>
+
+  <h2 id="benefits">Our Benefits</h2>
+  <div class="cards">
+    <article class="card"><h3>Collision-free codes</h3><p>Every link gets a unique sequence ID, encoded in base62. Two requests can never end up with the same code.</p></article>
+    <article class="card mid"><div class="blob"></div><h3>Built for reads</h3></article>
+    <article class="card" id="api"><h3>Fast redirects</h3><p>Hot links are served from memory. Clicks are batched, so a redirect never waits on a database write.</p></article>
+  </div>
+</main>
+<footer>little bob · tiny links, big reach</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('err').textContent = '';
+  $('go').disabled = true;
+  try {
+    const res = await fetch('/api/shorten', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: $('url').value, alias: $('alias').value })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+    $('short').textContent = data.shortUrl;
+    $('short').href = data.shortUrl;
+    $('stats').textContent = '/api/stats/' + data.code;
+    $('result').hidden = false;
+  } catch (err) {
+    $('err').textContent = err.message;
+  } finally {
+    $('go').disabled = false;
+  }
+});
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('short').textContent);
+    $('copy').textContent = 'Copied!';
+    setTimeout(() => ($('copy').textContent = 'Copy'), 1500);
+  } catch { $('copy').textContent = 'Press Ctrl+C'; }
+});
+</script>
+</body>
+</html>

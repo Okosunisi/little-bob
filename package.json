@@ -1,0 +1,16 @@
+{
+  "name": "little-bob",
+  "version": "1.0.0",
+  "description": "Little Bob: a URL shortener with base62 codes, cached redirects and race-safe inserts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "psql \"$DATABASE_URL\" -f schema.sql",
+    "test:race": "node test/race.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
